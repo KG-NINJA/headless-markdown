@@ -35,8 +35,6 @@ def markdown_to_simple_html(markdown: str, title: str = "Sellable Landing Page")
                 in_list = False
             continue
 
-        escaped_line = html.escape(line)
-
         if line.startswith("# "):
             if in_list:
                 html_parts.append("</ul>")
@@ -65,7 +63,7 @@ def markdown_to_simple_html(markdown: str, title: str = "Sellable Landing Page")
             linked_line = re.sub(
                 r"\[(.*?)\]\((.*?)\)",
                 lambda m: f'<a href="{html.escape(m.group(2), quote=True)}">{html.escape(m.group(1))}</a>',
-                escaped_line,
+                html.escape(line),
             )
             html_parts.append(f"<p>{linked_line}</p>")
 
